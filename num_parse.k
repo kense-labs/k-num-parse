@@ -1,6 +1,6 @@
 namespace num_parse;
 import std;
-import .internal.core;
+import .internal.num_parse_core;
 
 struct ParseMeta {
     radix: i64 = 10,
@@ -43,7 +43,7 @@ fn parse_number(src: const u8[:], out: i64&) -> i64 {
             continue;
         }
         prev_under = false;
-        let d = core::parse_digit(b);
+        let d = num_parse_core::parse_digit(b);
         if d < 0 || d >= radix { return 1; }
         if acc > (max_abs - d) / radix { return 2; }
         acc = acc * radix + d;

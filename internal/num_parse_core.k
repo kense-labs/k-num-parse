@@ -1,4 +1,4 @@
-namespace core;
+namespace num_parse_core;
 import std;
 
 fn parse_digit(b: u8) -> i64 {
