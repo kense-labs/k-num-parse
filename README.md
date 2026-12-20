@@ -1,6 +1,6 @@
 # k-num-parse
 
-K0175 · 数字字面量解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0175 · 数字字面量解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 严格数字字面量解析器，支持 +/- 符号、0x/0b/0o 进制前缀与单下划线分组，拒绝连续/首尾下划线、非法数字与溢出。
 
@@ -11,7 +11,7 @@ K0175 · 数字字面量解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import num_parse;`：
 
 ```sh
-k add kense-labs/k-num-parse --version "^0.1.0"
+k add kense-labs/k-num-parse --version "^0.1.1"
 k lock
 k audit
 ```
