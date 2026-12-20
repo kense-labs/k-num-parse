@@ -1,6 +1,6 @@
 package {
     name = "num_parse"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0175 K 数字字面量解析 (基础库 / 精确数值)"
