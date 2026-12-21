@@ -3,8 +3,12 @@
 建议导入名为 `num_parse`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_number(input, options) -> Result
-parse_diagnostic(error) -> Diagnostic
+parse_number(src: const u8[:], out: i64&) -> i64
+parse_with_meta(src: const u8[:], out: i64&, meta: ParseMeta&) -> i64
+parse_u64(src: const u8[:], out: u64&) -> i64
+parse_f64(src: const u8[:], out: f64&) -> i64
+is_valid_number(src: const u8[:]) -> bool
+parse_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

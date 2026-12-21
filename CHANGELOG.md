@@ -2,6 +2,12 @@
 
 All notable changes to `k-num-parse` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `parse_with_meta`, `parse_u64`, `parse_f64`, and `is_valid_number` to `num_parse`.
+- Expanded `tests/e2e.k` and `verification/model.k` to cover all new literal parsing operations.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

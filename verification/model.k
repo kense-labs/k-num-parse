@@ -39,4 +39,20 @@ fn main() {
         law(k, want, rc == 0, ok);
         k += 1;
     }
+    // Exercise parse_with_meta, parse_u64, parse_f64, is_valid_number
+    var meta = num_parse::ParseMeta { .. };
+    var mv: i64 = 0;
+    let rc_m = num_parse::parse_with_meta("0x1a", mv, meta);
+    law(k, true, rc_m == 0, rc_m == 0 && mv == 26 && meta.radix == 16);
+    k += 1;
+    var uv: u64 = 0;
+    let rc_u = num_parse::parse_u64("0xFF_FF", uv);
+    law(k, true, rc_u == 0, rc_u == 0 && uv == 65535);
+    k += 1;
+    var fv: f64 = 0.0;
+    let rc_f = num_parse::parse_f64("2.5e2", fv);
+    law(k, true, rc_f == 0, rc_f == 0 && fv == 250.0);
+    k += 1;
+    let v_ok = num_parse::is_valid_number("0o77") && !num_parse::is_valid_number("0o88");
+    law(k, true, v_ok, v_ok);
 }

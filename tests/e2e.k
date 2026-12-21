@@ -23,5 +23,17 @@ fn main() {
     let rc_ovf = num_parse::parse_number("999999999999999999", v);
     assert(rc_ovf == 2 && num_parse::parse_diagnostic(rc_ovf) == "number literal overflow");
     assert(num_parse::parse_diagnostic(0) == "ok");
+
+    // 05: parse_with_meta, parse_u64, parse_f64, is_valid_number
+    var meta = num_parse::ParseMeta { .. };
+    assert(num_parse::parse_with_meta("0x20", v, meta) == 0 && v == 32 && meta.radix == 16);
+    var uv: u64 = 0;
+    assert(num_parse::parse_u64("0xFFFF_FFFF", uv) == 0 && uv == 4294967295);
+    assert(num_parse::parse_u64("-1", uv) == 1);
+    var fv: f64 = 0.0;
+    assert(num_parse::parse_f64("-12.5", fv) == 0 && fv == -12.5);
+    assert(num_parse::parse_f64("1.5e2", fv) == 0 && fv == 150.0);
+    assert(num_parse::parse_f64("abc", fv) == 1);
+    assert(num_parse::is_valid_number("0b1010") && !num_parse::is_valid_number("0b102"));
     print("E2E OK");
 }
