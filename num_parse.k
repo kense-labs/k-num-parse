@@ -6,13 +6,13 @@ struct ParseMeta {
     radix: i64 = 10,
 }
 
-fn parse_diagnostic(rc: i64) -> const u8[:] {
+inline fn parse_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed number literal"; }
     return "number literal overflow";
 }
 
-fn parse_number(src: const u8[:], out: i64&) -> i64 {
+inline fn parse_number(src: const u8[:], out: i64&) -> i64 {
     out = 0;
     if src.len == 0 { return 1; }
     var i: i64 = 0;
@@ -45,8 +45,8 @@ fn parse_number(src: const u8[:], out: i64&) -> i64 {
         prev_under = false;
         let d = num_parse_core::parse_digit(b);
         if d < 0 || d >= radix { return 1; }
-        if acc > (max_abs - d) / radix { return 2; }
         acc = acc * radix + d;
+        if acc > max_abs { return 2; }
         digits += 1;
         i += 1;
     }
