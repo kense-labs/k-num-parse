@@ -2,7 +2,14 @@
   "scope": "严格数字字面量解析器，支持 +/- 符号、0x/0b/0o 进制前缀与单下划线分组，拒绝连续/首尾下划线、非法数字与溢出。",
   "domain": "枚举十进制/十六进制/二进制/八进制合法字面量及连续下划线/尾下划线/空前缀畸形串，核对解析值与拒绝边界。",
   "mutant": [
-    "if prev_under { return 1; }",
-    "if false { return 1; }"
-  ]
+    "    let max_abs: i64 = 1000000000000000;\n    while i < src.len {\n        let b = src[i];\n        if b == 95 {\n            if prev_under { return 1; }",
+    "    let max_abs: i64 = 1000000000000000;\n    while i < src.len {\n        let b = src[i];\n        if b == 95 {\n            if false { return 1; }"
+  ],
+  "verifiedBounds": {
+    "full": 20,
+    "prefix": 19,
+    "previousFull": 16,
+    "previousSource": "d354c0626df1bfc2d91080485ac511ee61d92a45",
+    "preservedRowsSha256": "705814ae73773fc21332590c7faed07a1f2bac4a4be676e2ece55b0069adc9cd"
+  }
 }
